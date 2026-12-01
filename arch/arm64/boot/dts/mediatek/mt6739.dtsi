@@ -5,7 +5,7 @@
 
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
-#include <dt-bindings/pinctrl/mediatek,mt6739-pinfunc.h>
+#include <dt-bindings/pinctrl/mt6739-pinfunc.h>
 
 / {
     compatible = "mediatek,mt6739";
@@ -73,7 +73,7 @@
 		#size-cells = <2>;
 		ranges;
 
-0		/*
+		/*
 		 * NOTE: /chosen/bootargs has to exist even if unused or
 		 * bootloader will be unhappy
 		 */

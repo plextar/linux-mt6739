@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2021, Yassine Oudjana <y.oudjana@protonmail.com>
+ */
+
+/dts-v1/;
+
+#include "mt6739.dtsi"
+// #include "mt6357.dtsi" <-- !!! ОБЯЗАТЕЛЬНО раскомментировать, когда дополним mt6739.dtsi
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+/ {
+	model = "TP-Link Neffos C9";
+	compatible = "tplink,tp707a",
+		     "mediatek,mt6739";
+
+	chosen {
+		stdout-path = "serial0:921600n8";
+		bootargs = "earlycon console=ttyS0,921600n8 ignore_loglevel";
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0 0x40000000 0 0x80000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		ramoops@43f10000 {
+			compatible = "ramoops";
+			reg = <0 0x43f10000 0 0xe0000>;
+		};
+	};
+};
+
+/*
+ * TODO: uart0
+ */
