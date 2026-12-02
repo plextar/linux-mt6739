@@ -84,7 +84,9 @@
 #define PWRAP_CAP_INT1_EN	BIT(3)
 #define PWRAP_CAP_WDT_SRC1	BIT(4)
 #define PWRAP_CAP_ARB		BIT(5)
-#define PWRAP_CAP_ARB_MT8186	BIT(8)
+#define PWRAP_CAP_MONITOR_V1	BIT(6)
+#define PWRAP_CAP_ARB_V1	BIT(7)
+#define PWRAP_CAP_ARB_MT8186    BIT(8)
 
 /* defines for slave device wrapper registers */
 enum dew_regs {
@@ -406,6 +408,13 @@ enum pwrap_regs {
 	PWRAP_EINT_STA1_ADR,
 	PWRAP_SWINF_2_WDATA_31_0,
 	PWRAP_SWINF_2_RDATA_31_0,
+
+	/*рассортировать, если необходимо*/
+	PWRAP_EINT_STA
+	PWRAP_EINT_CLR
+	PWRAP_HPRIO_ARB_EN
+	PWRAP_INT1_FLG_RAW
+	PWRAP_DCXO_CONN_ADR0
 
 	/* MT2701 only regs */
 	PWRAP_ADC_CMD_ADDR,
