@@ -592,7 +592,7 @@ static const struct mtk_pin_soc mt6739_data = {
 	.bias_set_combo = mtk_pinconf_bias_set_combo,
 	.bias_get_combo = mtk_pinconf_bias_get_combo,
 	.drive_set = mtk_pinconf_drive_set_raw,
-	.drive_get = mtk_pinconf_drive_set_raw,
+	.drive_get = mtk_pinconf_drive_get_raw,
 	.adv_drive_set = mtk_pinconf_adv_drive_set,
 	.adv_drive_get = mtk_pinconf_adv_drive_get,
 };
