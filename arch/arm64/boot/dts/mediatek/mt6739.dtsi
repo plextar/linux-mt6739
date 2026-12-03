@@ -85,7 +85,18 @@
 		#size-cells = <2>;
 		ranges;
 
-		/* TODO: add useful non-mblock nodes from downstream! */
+		atf-reserved-memory@44600000 {
+			no-map;
+			reg = <0 0x44600000 0 0x200000>;
+		};
+
+		consys-reserve-memory {
+			compatible = "shared-dma-pool";
+			no-map;
+			size = <0 0x200000>;
+			alignment = <0 0x200000>;
+			alloc-ranges = <0 0x40000000 0 0x38000000>;
+		};
 	};
 
     timer {
