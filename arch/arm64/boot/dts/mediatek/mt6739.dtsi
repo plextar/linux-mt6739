@@ -87,7 +87,12 @@
 
 		atf-reserved-memory@44600000 {
 			no-map;
-			reg = <0 0x44600000 0 0x200000>;
+			reg = <0 0x44600000 0 0x40000>;
+		};
+
+		tee-reserved-memory@6fc00000 {
+			no-map;
+			reg = <0 0x6fc00000 0 0x400000>;
 		};
 
 		consys-reserve-memory {
@@ -96,6 +101,11 @@
 			size = <0 0x200000>;
 			alignment = <0 0x200000>;
 			alloc-ranges = <0 0x40000000 0 0x38000000>;
+		};
+		
+		reserved-memory@7fff0000 {
+			no-map;
+			reg = <0 0x7fff0000 0 0x10000>;
 		};
 	};
 
@@ -140,7 +150,7 @@
         gic: interrupt-controller@0c000000 {
             compatible = "arm,gic-v3";
             reg = <0 0x0c000000 0 0x40000>, /* GICD */
-                  <0 0x0c100000 0 0x20000>; /* GICR */
+                  <0 0x0c080000 0 0x20000>; /* GICR */
             #interrupt-cells = <3>;
             interrupt-parent = <&gic>;
             interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
