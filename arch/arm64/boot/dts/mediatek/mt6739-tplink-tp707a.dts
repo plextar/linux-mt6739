@@ -16,9 +16,22 @@
 		     "mediatek,mt6739";
 
 	chosen {
-		stdout-path = "serial0:921600n8";
-		bootargs = "earlycon console=ttyS0,921600n8 ignore_loglevel";
-	};
+                #address-cells = <2>;
+                #size-cells = <2>;
+                ranges;
+
+                bootargs = "console=tty0 ignore_loglevel";
+
+                framebuffer0: framebuffer@77140000 {
+                        compatible = "simple-framebuffer";
+                        reg = <0 0x77140000 0 0xe40000>;
+                        width = <720>;
+                        height = <1440>;
+                        stride = <(720 * 4)>;
+                        format = "a8r8g8b8";
+                        memory-region = <&fb_mem>;
+                };
+        };
 
 	memory@40000000 {
 		device_type = "memory";
