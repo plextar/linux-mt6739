@@ -38,6 +38,11 @@
 			ftrace-size = <0x20000>;
 			pmsg-size = <0x20000>;
 		};
+
+		framebuffer@77140000 {
+                        no-map;
+                        reg = <0 0x77140000 0 0xe40000>;
+                };
 	};
 };
 
